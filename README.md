@@ -1,60 +1,149 @@
-# Refactor a Sudoku Game written in Python Flask
+# Sudoku Game written in Python Flask
 
-Use this simple Sudoku game as a starting point to practice your skills with GitHub Copilot. The goal is to refactor the code to use modern technologies, while also adding new features and improving the overall user experience.
+A complete Sudoku game built with Flask and browser-based HTML, CSS, and JavaScript. The application generates unique-solution puzzles, supports multiple difficulty levels, and includes interactive gameplay features and a persistent local leaderboard.
+
+## Implemented Features
+
+- Flask-based Sudoku game and JSON puzzle routes
+- Unique-solution puzzle generation
+- Easy, Medium, and Hard difficulty levels
+- 40 clues for Easy, 32 clues for Medium, and 24 clues for Hard
+- Immediate visual feedback for invalid row, column, and 3×3 box entries
+- Check Solution button for validating the complete board
+- Hint button that fills one correct empty cell
+- Hint-filled cells become locked and uneditable
+- Timer that starts with a new puzzle and stops upon successful completion
+- Congratulations/completion message with elapsed time
+- Top 10 leaderboard stored in browser `localStorage`
+- Player name, completion time, difficulty, and hints-used fields in leaderboard entries
+- Dark and light display modes
+- Responsive desktop, tablet, and mobile layout
+- Alternating subtle styling for 3×3 Sudoku boxes
+- Automated pytest coverage for Sudoku logic and Flask behavior
+
+## Technologies Used
+
+- Python 3
+- Flask
+- pytest
+- HTML5
+- CSS3
+- JavaScript
+- Browser `localStorage`
+
+## Project Structure
+
+```text
+starter/
+├── app.py              # Flask routes and in-memory game state
+├── sudoku_logic.py     # Board generation, validation support, and solution counting
+├── requirements.txt    # Runtime Python dependencies
+├── requirements-dev.txt # Test dependencies
+├── pytest.ini          # pytest configuration
+├── templates/
+│   └── index.html      # Sudoku page markup
+├── static/
+│   ├── main.js         # Browser gameplay, timer, hints, theme, and leaderboard
+│   └── styles.css      # Board, controls, responsive, and theme styling
+└── tests/
+    ├── test_app.py
+    └── test_sudoku_logic.py
+```
 
 ## Getting Started
 
-Follow these instructions to get a copy of the project up and running on your local machine.
-
 ### Dependencies
 
-```
-- Modern web browser (Chrome, Firefox, Edge, etc.)
 - Python 3
-```
+- A modern web browser such as Chrome, Firefox, or Edge
 
 ### Installation
 
-1. Fork this repository to your GitHub account. (You can use the "Fork" button on the top right corner of the repository page.)
+1. Fork this repository to your GitHub account.
 
 2. Clone your forked repository to your local machine.
 
-3. Open a terminal window and navigate to the "github-copilot-python/starter" directory.
-
-4. Create a Python virtual environment and activate it (optional but highly recommended).
+3. Open a terminal and navigate to the project directory:
 
 ```bash
-python3 -m venv .venv
+cd github-copilot-python/starter
+```
+
+4. Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+5. Activate the virtual environment.
+
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
 source .venv/bin/activate
 ```
 
-5. Install required Python packages.
+6. Install the runtime dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-6. Run the Flask app.
+The Flask application uses port 5000 by default.
+
+## Running the Application
+
+From the `starter` directory, run:
 
 ```bash
 python app.py
 ```
 
-7. Open http://127.0.0.1:5000 in your browser.
+Then open http://127.0.0.1:5000 in a browser.
 
-## Project Instructions
+## Running Tests
 
-Use GitHub Copilot to refactor the code for this game to add more advanced features. The goal is to create a more modern and maintainable codebase and add additional functionality to the final product. You can use any combination of code completion and chat features, like Ask, Edit, or Agent modes.
+Install the development dependencies:
 
-- Errors should be handled gracefully with appropriate messages to the user.
-- Implement a Sudoku board generator that creates a valid Sudoku puzzle with a unique solution.
-- Add a timer to track how long it takes to solve the puzzle.
-- Implement a solution checker that verifies if the user's solution is correct using event delegation.
-- Add a difficulty selector to allow users to choose between easy, medium, and hard puzzles.
-- Add a hint feature that provides clues for the user that are noted with unique colors.
-- Add a check puzzle button that checks the current state of the board against the solution.
-- User should get immediate feedback on their input, such as highlighting invalid entries.
-- Top 10 scores should be saved in local storage and displayed on the page with the user's name, time taken, hints used, and difficulty level.
-- The game should be responsive and work well on both desktop and mobile devices.
-- UI colors should be visually appealing and accessible.
-- Completed and correct puzzles should display a congratulatory message with the time taken and hints used and ask for the user's name for Top 10 times.
+```bash
+pip install -r requirements-dev.txt
+```
+
+Run the complete pytest suite from the `starter` directory:
+
+```bash
+python -m pytest
+```
+
+The tests verify Sudoku board and solution behavior, puzzle uniqueness, Flask routes, and existing application functionality.
+
+## Gameplay
+
+1. Select Easy, Medium, or Hard before starting a new puzzle.
+2. Enter numbers from 1 through 9 in editable cells.
+3. Invalid row, column, or 3×3 box entries receive immediate visual feedback.
+4. Use Check Solution to compare the complete board with the correct solution.
+5. Use Hint to fill one empty editable cell correctly and lock it.
+6. Solve the puzzle before the timer stops.
+7. Enter a player name after completion to add the result to the Top 10 leaderboard.
+
+## GitHub Copilot
+
+GitHub Copilot was used throughout the project to:
+
+- Analyze the existing Flask Sudoku codebase.
+- Set up automated tests.
+- Refactor Sudoku generation and ensure unique solutions.
+- Implement difficulty levels.
+- Add timer, hints, validation, and leaderboard functionality.
+- Improve responsive and accessible styling.
+- Implement dark/light mode.
+- Review and debug code changes.
+
+All Copilot-generated suggestions were reviewed and tested before being accepted.

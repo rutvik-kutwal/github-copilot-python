@@ -30,8 +30,19 @@ h1 {
     text-align: center;
     font-size: 20px;
     outline: none;
-    background: #fafafa;
+    background: var(--sudoku-box-background, #fafafa);
     transition: background 0.2s;
+    padding-bottom: 0;
+    position: static;
+}
+
+/* Alternate adjacent 3x3 boxes with subtle, accessible backgrounds. */
+.sudoku-row:nth-child(-n + 3) .sudoku-cell:nth-child(-n + 3),
+.sudoku-row:nth-child(-n + 3) .sudoku-cell:nth-child(n + 7),
+.sudoku-row:nth-child(n + 4):nth-child(-n + 6) .sudoku-cell:nth-child(n + 4):nth-child(-n + 6),
+.sudoku-row:nth-child(n + 7) .sudoku-cell:nth-child(-n + 3),
+.sudoku-row:nth-child(n + 7) .sudoku-cell:nth-child(n + 7) {
+    --sudoku-box-background: #edf3f7;
 }
 
 .sudoku-cell:focus {
@@ -82,4 +93,329 @@ button:hover {
     margin-left: 20px;
     font-size: 16px;
     color: #d32f2f;
+}
+
+#leaderboard-section {
+    max-width: 520px;
+    margin: 20px auto 40px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#leaderboard-section h2 {
+    margin: 0 0 12px;
+    color: #333;
+}
+
+#leaderboard {
+    margin: 0;
+    padding-left: 36px;
+    text-align: left;
+}
+
+#leaderboard li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Dark mode variables and overrides */
+body.dark-mode {
+    background: #111827;
+    color: #f3f4f6;
+}
+
+body.dark-mode h1,
+body.dark-mode #leaderboard-section h2,
+body.dark-mode label {
+    color: #f9fafb;
+}
+
+body.dark-mode #sudoku-board {
+    border-color: #d1d5db;
+    background: #1f2937;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .sudoku-cell {
+    border-color: #64748b;
+    background: #1f2937;
+    color: #f9fafb;
+}
+
+body.dark-mode .sudoku-row:nth-child(-n + 3) .sudoku-cell:nth-child(-n + 3),
+body.dark-mode .sudoku-row:nth-child(-n + 3) .sudoku-cell:nth-child(n + 7),
+body.dark-mode .sudoku-row:nth-child(n + 4):nth-child(-n + 6) .sudoku-cell:nth-child(n + 4):nth-child(-n + 6),
+body.dark-mode .sudoku-row:nth-child(n + 7) .sudoku-cell:nth-child(-n + 3),
+body.dark-mode .sudoku-row:nth-child(n + 7) .sudoku-cell:nth-child(n + 7) {
+    background: #243447;
+}
+
+body.dark-mode .sudoku-cell:focus {
+    background: #36546b;
+}
+
+body.dark-mode .sudoku-cell.prefilled {
+    background: #374151;
+    color: #f9fafb;
+}
+
+body.dark-mode .sudoku-cell.incorrect {
+    background: #7f1d1d;
+    color: #fff;
+}
+
+body.dark-mode .sudoku-cell:nth-child(3),
+body.dark-mode .sudoku-cell:nth-child(6),
+body.dark-mode .sudoku-row:nth-child(3) .sudoku-cell,
+body.dark-mode .sudoku-row:nth-child(6) .sudoku-cell {
+    border-color: #e5e7eb;
+}
+
+body.dark-mode select,
+body.dark-mode #leaderboard-section {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #64748b;
+}
+
+body.dark-mode #leaderboard li {
+    border-bottom-color: #374151;
+}
+
+body.dark-mode button {
+    background: #2563eb;
+    color: #fff;
+}
+
+body.dark-mode button:hover {
+    background: #1d4ed8;
+}
+
+body.dark-mode #theme-toggle {
+    background: #374151;
+}
+
+@media (max-width: 600px) {
+    .sudoku-cell {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+
+    button {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    #leaderboard-section {
+        padding: 12px;
+    }
+
+    #leaderboard {
+        padding-left: 24px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .sudoku-cell {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 15px;
+    }
+
+    #leaderboard-section {
+        padding: 14px;
+    }
+
+    #leaderboard {
+        padding-left: 32px;
+    }
+}
+
+@media (max-width: 900px) {
+    #sudoku-board {
+        width: 100%;
+        box-sizing: border-box;
+        border-width: 2px;
+    }
+
+    .sudoku-cell {
+        width: calc(100% / 9 - 6px);
+        height: auto;
+        padding-bottom: 100%;
+        position: relative;
+    }
+
+    .sudoku-cell:before {
+        content: '';
+        display: block;
+        padding-top: 100%;
+    }
+
+    .sudoku-cell.incorrect {
+        background: #f44336;
+        color: #fff;
+    }
+
+    .sudoku-cell.prefilled {
+        background: #e0e0e0;
+        color: #333;
+    }
+
+    button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    #leaderboard-section {
+        width: 100%;
+        padding: 16px;
+    }
+
+    #leaderboard {
+        padding-left: 0;
+    }
+}
+
+/* Responsive Sudoku layout */
+body {
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+#sudoku-board {
+    width: min(360px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+}
+
+.sudoku-row {
+    width: 100%;
+}
+
+.sudoku-cell {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    padding-bottom: 0;
+    position: static;
+    box-sizing: border-box;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+}
+
+.controls button,
+.controls select {
+    min-height: 40px;
+    box-sizing: border-box;
+}
+
+.controls select {
+    max-width: 140px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        margin: 18px 12px 12px;
+        font-size: clamp(24px, 8vw, 32px);
+    }
+
+    #sudoku-board {
+        margin: 16px auto;
+        width: min(342px, calc(100vw - 20px));
+        max-width: calc(100vw - 20px);
+        border-width: 3px;
+    }
+
+    .sudoku-cell {
+        font-size: clamp(16px, 5vw, 20px);
+    }
+
+    .sudoku-cell:nth-child(3),
+    .sudoku-cell:nth-child(6) {
+        border-right-width: 2px;
+    }
+
+    .sudoku-row:nth-child(3) .sudoku-cell,
+    .sudoku-row:nth-child(6) .sudoku-cell {
+        border-bottom-width: 2px;
+    }
+
+    .controls {
+        width: calc(100vw - 20px);
+        margin: 12px auto;
+    }
+
+    .controls button,
+    .controls select {
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .controls button {
+        flex: 1 1 120px;
+        margin: 0;
+    }
+
+    .controls label {
+        flex: 0 0 100%;
+        margin-top: 4px;
+    }
+
+    .controls select {
+        flex: 1 1 140px;
+        max-width: none;
+        margin: 0;
+    }
+
+    #message,
+    #timer,
+    #hint-count {
+        flex: 1 1 100%;
+        margin: 4px 0;
+    }
+
+    #leaderboard-section {
+        width: calc(100vw - 20px);
+        max-width: none;
+        box-sizing: border-box;
+        margin: 16px 10px 28px;
+    }
+}
+
+@media (max-width: 340px) {
+    #sudoku-board {
+        width: calc(100vw - 12px);
+        max-width: calc(100vw - 12px);
+    }
+
+    .sudoku-cell {
+        font-size: 16px;
+    }
+
+    .controls {
+        width: calc(100vw - 12px);
+    }
+}
+
+.controls button {
+    width: auto;
 }

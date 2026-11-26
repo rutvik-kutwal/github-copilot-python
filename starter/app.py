@@ -15,7 +15,16 @@ def index():
 
 @app.route('/new')
 def new_game():
-    clues = int(request.args.get('clues', 35))
+    explicit_clues = request.args.get('clues')
+    if explicit_clues is not None:
+        clues = int(explicit_clues)
+    else:
+        difficulty = request.args.get('difficulty')
+        if difficulty is not None:
+            clues = sudoku_logic.get_clues_for_difficulty(difficulty)
+        else:
+            clues = 35
+
     puzzle, solution = sudoku_logic.generate_puzzle(clues)
     CURRENT['puzzle'] = puzzle
     CURRENT['solution'] = solution
